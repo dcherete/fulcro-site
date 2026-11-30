@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fulcrogroup.com.br/sitemap.xml

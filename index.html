@@ -1,0 +1,1306 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fulcro · Consultoria de crescimento</title>
+<meta name="description" content="Estratégia, CRM, dados e automação numa entrega só. Construímos as alavancas que fazem negócios crescer. Faça o Raio-X gratuito.">
+<link rel="canonical" href="https://fulcrogroup.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fulcro">
+<meta property="og:title" content="Fulcro · Consultoria de crescimento">
+<meta property="og:description" content="Estratégia, CRM, dados e automação numa entrega só. Construímos as alavancas que fazem negócios crescer. Faça o Raio-X gratuito.">
+<meta property="og:url" content="https://fulcrogroup.com.br/">
+<meta property="og:locale" content="pt_BR">
+<meta name="theme-color" content="#F4F5F6">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: bandas de largura total com conteúdo em coluna de 1180px; seções alternam texto, diagrama técnico e comparação, como um caderno de engenharia de receita. */
+:root{
+  --bg:#F4F5F6; --surface:#FFFFFF; --ink:#0B0D10; --muted:#4F5660; --line:#DDE0E4; --soft:#E9EBEE;
+  --accent:#FF5A1F; --accent-ink:#0B0D10; --inverse-bg:#0B0D10; --inverse-fg:#F4F5F6; --inverse-muted:#AEB4BC; --inverse-line:#2B3037;
+  --ok:#1F7A55;
+  --sans:"Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --s1:13px; --s2:15px; --s3:18px; --s4:clamp(22px,2.6vw,28px); --s5:clamp(30px,4.2vw,46px); --s6:clamp(38px,6.2vw,76px);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1013; --surface:#15181C; --ink:#EEF0F2; --muted:#A3AAB3; --line:#2A2F36; --soft:#1C2026;
+  --accent:#FF6A33; --accent-ink:#0B0D10; --inverse-bg:#EEF0F2; --inverse-fg:#0B0D10; --inverse-muted:#4F5660; --inverse-line:#D3D7DC; --ok:#4CC491; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0E1013; --surface:#15181C; --ink:#EEF0F2; --muted:#A3AAB3; --line:#2A2F36; --soft:#1C2026;
+  --accent:#FF6A33; --accent-ink:#0B0D10; --inverse-bg:#EEF0F2; --inverse-fg:#0B0D10; --inverse-muted:#4F5660; --inverse-line:#D3D7DC; --ok:#4CC491; color-scheme:dark;}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:var(--s2);line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3{margin:0;font-weight:600;text-wrap:balance}
+p{margin:0}
+.band{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto;padding-block:clamp(56px,8vw,104px);display:flex;flex-direction:column;gap:clamp(28px,4vw,44px)}
+.inverse{background:var(--inverse-bg);color:var(--inverse-fg)}
+.inverse .muted{color:var(--inverse-muted)}
+.inverse .eyebrow{color:var(--inverse-muted)}
+.surface{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.h1{font-size:var(--s6);letter-spacing:-.045em;line-height:1}
+.h2{font-size:var(--s5);letter-spacing:-.035em;line-height:1.06}
+.h3{font-size:var(--s4);letter-spacing:-.025em;line-height:1.15}
+.lead{font-size:var(--s3);line-height:1.55;max-width:62ch;color:var(--muted)}
+.inverse .lead{color:var(--inverse-muted)}
+.muted{color:var(--muted)}
+.mono{font-family:var(--mono)}
+.head{display:flex;flex-direction:column;gap:14px;max-width:780px}
+.split{display:flex;flex-wrap:wrap;gap:clamp(28px,5vw,64px);align-items:center}
+.split>.text{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:22px}
+.split>.art{flex:1 1 340px;min-width:0;max-width:520px}
+.art svg{width:100%;height:auto;display:block}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:8px;font-size:var(--s2);font-weight:500;text-decoration:none;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;font-family:inherit}
+.btn:hover{opacity:.88}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.accent{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.inverse .btn{background:var(--inverse-fg);color:var(--inverse-bg);border-color:var(--inverse-fg)}
+.inverse .btn.ghost{background:transparent;color:var(--inverse-fg)}
+.inverse .btn.accent{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.textlink{font-weight:500;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
+/* header */
+.site-head{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.head-row{max-width:1180px;margin:0 auto;padding-block:14px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:6px;text-decoration:none;font-size:20px;font-weight:500;letter-spacing:-.03em}
+.brand svg{width:30px;height:30px}
+.nav{display:flex;align-items:center;gap:6px 22px;flex-wrap:wrap;font-size:14px;font-weight:500}
+.nav a{text-decoration:none;padding:6px 0}
+.nav a[aria-current="page"]{border-bottom:1px solid var(--accent)}
+.nav .btn{min-height:40px;padding:0 16px;font-size:14px}
+.menu-btn{display:none;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;font-family:inherit;font-size:14px;cursor:pointer}
+@media (max-width:900px){
+  .menu-btn{display:inline-flex;align-items:center}
+  .nav{display:none;width:100%;flex-direction:column;align-items:flex-start;gap:4px;padding-bottom:8px}
+  .nav.open{display:flex}
+  .nav a{padding:10px 0;width:100%}
+}
+/* blocos */
+.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.route{display:flex;flex-direction:column;gap:16px;padding:clamp(24px,3.5vw,40px);border-radius:14px;background:var(--surface);border:1px solid var(--line);text-decoration:none}
+.route.dark{background:var(--inverse-bg);color:var(--inverse-fg);border-color:var(--inverse-bg)}
+.route.dark .muted,.route.dark .eyebrow{color:var(--inverse-muted)}
+.route:hover .arrow{transform:translateX(4px)}
+div.route{cursor:default}
+.arrow{transition:transform .2s}
+.rows{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,1fr);gap:24px;padding-block:26px;border-bottom:1px solid var(--line);align-items:start}
+.row .k{font-size:var(--s4);font-weight:600;letter-spacing:-.025em;line-height:1.2}
+.row .tags{font-family:var(--mono);font-size:12px;line-height:1.9;color:var(--muted)}
+@media (max-width:820px){.row{grid-template-columns:minmax(0,1fr);gap:10px}}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px}
+.trio>div{display:flex;flex-direction:column;gap:10px;padding-top:18px;border-top:1px solid var(--line)}
+.inverse .trio>div{border-top-color:var(--inverse-line)}
+.trio .t{font-size:var(--s3);font-weight:600}
+.scenarios{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.scenarios p{padding:22px 24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:var(--s3);line-height:1.45;letter-spacing:-.01em}
+.scenarios p::before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-bottom:12px}
+.compare{overflow-x:auto}
+.compare table{width:100%;min-width:560px;border-collapse:collapse}
+.compare th,.compare td{text-align:left;padding:16px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+.compare th{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--muted)}
+.compare td:first-child{color:var(--muted)}
+.compare td:last-child{font-weight:500}
+.compare td.mid{font-family:var(--mono);color:var(--accent);width:40px}
+.fit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.fit>div{padding:28px;border-radius:14px;border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;gap:14px}
+.fit ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.fit li{padding-left:22px;position:relative}
+.fit .yes li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:6px;border-left:2px solid var(--ok);border-bottom:2px solid var(--ok);transform:rotate(-45deg)}
+.fit .no li::before{content:"";position:absolute;left:2px;top:.75em;width:10px;height:2px;background:var(--muted)}
+.moves{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:0;border-top:2px solid var(--ink)}
+.moves>div{padding:24px 24px 24px 0;display:flex;flex-direction:column;gap:12px}
+.moves .n{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.moves .d{font-family:var(--mono);font-size:12px;line-height:1.8;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:22px}
+.steps>div{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:2px solid var(--ink)}
+.steps>div.hl{border-top-color:var(--accent)}
+.steps .n{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.steps .t{font-size:var(--s3);font-weight:600}
+.builds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.builds>div{background:var(--surface);padding:24px;display:flex;flex-direction:column;gap:8px}
+.builds .p{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.builds .t{font-size:var(--s3);font-weight:600;letter-spacing:-.01em}
+.timeline{display:flex;flex-direction:column;gap:0;border-left:1px solid var(--line);margin-left:6px}
+.timeline>div{position:relative;padding:0 0 24px 26px;display:flex;flex-direction:column;gap:4px}
+.timeline>div::before{content:"";position:absolute;left:-6px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
+.timeline>div:last-child::before{background:var(--accent);border-color:var(--accent)}
+.timeline .t{font-weight:600}
+.value{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.value>div{padding:28px;border-radius:14px;display:flex;flex-direction:column;gap:14px}
+.value .a{border:1px dashed var(--line)}
+.value .b{background:var(--surface);border:1px solid var(--ink)}
+.value ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px}
+.founder{display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,48px);align-items:flex-start}
+.photo{flex:0 1 300px;max-width:100%;aspect-ratio:4/5;border-radius:14px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;color:var(--muted);border:1px dashed var(--line)}
+.founder .text{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:18px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:16px}
+.facts>div{border-top:1px solid var(--ink);padding-top:12px;display:flex;flex-direction:column;gap:4px}
+.facts .v{font-size:26px;font-weight:600;letter-spacing:-.03em}
+.note{font-family:var(--mono);font-size:12px;line-height:1.6;color:var(--muted)}
+.final{display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+/* formulários e raio-x */
+.form{display:flex;flex-direction:column;gap:18px;max-width:720px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label,.legend{font-weight:500}
+.field .hint{font-size:var(--s1);color:var(--muted)}
+input[type=text],input[type=email],select,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.err{color:#C2361A;font-size:var(--s1)}
+:root[data-theme="dark"] .err{color:#FF8A66}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .err{color:#FF8A66}}
+.panel{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:16px}
+.panel.warn{border-color:var(--accent)}
+.quiz{display:flex;flex-direction:column;gap:36px}
+.dim{display:flex;flex-direction:column;gap:18px}
+.dim-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.q{display:flex;flex-direction:column;gap:10px;border:0;margin:0;padding:0;min-width:0}
+.q legend{font-size:var(--s3);font-weight:500;letter-spacing:-.01em;margin-bottom:10px;padding:0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);cursor:pointer;min-height:48px}
+.opt input{margin-top:4px;accent-color:var(--accent)}
+.opt:has(input:checked){border-color:var(--ink)}
+.progress{position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px);z-index:5;background:var(--bg);padding-block:12px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line)}
+.bar{flex:1;height:4px;background:var(--soft);border-radius:4px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.result-rows{display:flex;flex-direction:column;gap:14px}
+.rr{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) minmax(0,130px);gap:14px;align-items:center}
+.rr .track{height:10px;background:var(--soft);border-radius:6px;overflow:hidden}
+.rr .track i{display:block;height:100%;background:var(--ink);border-radius:6px}
+.rr.low .track i{background:var(--accent)}
+.rr .lvl{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:right}
+@media (max-width:620px){.rr{grid-template-columns:minmax(0,1fr) minmax(0,110px)}.rr .track{grid-column:1 / -1;order:3}}
+.opps{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}
+.opps li{padding:16px 18px;border-left:3px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+.foot{border-top:1px solid var(--line)}
+.foot .wrap{padding-block:48px;gap:24px}
+.foot-cols{display:flex;flex-wrap:wrap;gap:24px 56px;font-size:14px}
+.foot-cols div{display:flex;flex-direction:column;gap:8px}
+.foot-cols a{text-decoration:none;color:var(--muted)}
+.foot-cols a:hover{color:var(--ink)}
+.draw{stroke-dasharray:100;stroke-dashoffset:0;animation:draw 1.4s cubic-bezier(.6,0,.2,1) both}
+@keyframes draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.pop{animation:pop .5s 1.2s both}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.draw,.pop{animation:none}.arrow{transition:none}}
+
+.proof .wrap{padding-block:28px;gap:16px}
+.proof{border-bottom:1px solid var(--line)}
+.preview{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px);display:flex;flex-direction:column;gap:16px;box-shadow:0 18px 40px -28px rgba(11,13,16,.35)}
+.preview .ph{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.preview .rr{grid-template-columns:minmax(0,130px) minmax(0,1fr) minmax(0,110px)}
+.preview .opp{padding:12px 14px;border-left:3px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0;font-size:14px}
+.calc{border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3vw,30px);display:flex;flex-direction:column;gap:10px;background:var(--surface);max-width:860px}
+.mech{display:flex;flex-direction:column;gap:24px}
+.mech-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.mech-tabs button{font:inherit;font-size:14px;font-weight:500;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.mech-tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mech .el{opacity:.28;transition:opacity .3s}
+.mech .el.on{opacity:1}
+.mech rect.el.on{stroke:var(--accent)}
+.mech line.el.on{stroke:var(--accent)}
+.mech-text{display:flex;flex-direction:column;gap:12px}
+.mech-text .d{font-family:var(--mono);font-size:12px;line-height:1.9;color:var(--muted)}
+.showroom{display:flex;flex-direction:column;gap:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:clamp(18px,3vw,30px)}
+.inverse .showroom{background:var(--surface);color:var(--ink)}
+.sr-grid{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.sr-grid>svg{flex:1 1 300px;min-width:0;max-width:440px;height:auto}
+.sr-grid>.sr-table{flex:1 1 320px;min-width:0;overflow-x:auto}
+.sr-table table{width:100%;border-collapse:collapse;font-size:14px}
+.sr-table th,.sr-table td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.sr-table th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--muted)}
+.sr-table td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:center}
+.tag{display:inline-block;font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.tag.first{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.qnav{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.qstep{display:flex;flex-direction:column;gap:18px}
+.qdim{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.mcta{display:none}
+@media (max-width:900px){
+  .mcta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;justify-content:center;align-items:center;min-height:56px;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:var(--accent);color:var(--accent-ink);font-weight:600;text-decoration:none}
+  .mcta[hidden]{display:none}
+  .foot .wrap{padding-bottom:110px}
+}
+
+.cad{display:flex;flex-direction:column;gap:10px}
+.cad svg{width:100%;height:auto;display:block}
+.cad-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:11px;letter-spacing:.1em;color:var(--muted)}
+.cad-replay{font:inherit;font-family:var(--sans);font-size:13px;letter-spacing:0;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);cursor:pointer}
+.m-grid,.m-guide,.m-dim,.m-cross{opacity:0;transition:opacity .6s ease}
+.m-line,.m-tri{stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .9s cubic-bezier(.6,0,.2,1)}
+.m-dot{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.cad-svg.s1 .m-grid{opacity:1}
+.cad-svg.s2 .m-guide{opacity:1}
+.cad-svg.s3 .m-dim{opacity:1}
+.cad-svg.s4 .m-line{stroke-dashoffset:0}
+.cad-svg.s5 .m-tri{stroke-dashoffset:0}
+.cad-svg.s6 .m-dot{transform:scale(1)}
+.cad-svg.s6 .m-cross{opacity:1}
+.cad-svg.s7 .m-cross{opacity:0}
+.cad-svg.s7 .m-grid{opacity:.45}
+.cad-svg.s7 .m-guide{opacity:.55}
+.cad-svg.s7 .m-dim{opacity:.8}
+@media (prefers-reduced-motion:reduce){.m-grid,.m-guide,.m-dim,.m-line,.m-tri,.m-dot{transition:none}}
+
+.faq{display:flex;flex-direction:column;border-top:1px solid var(--line);max-width:900px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0;font-size:var(--s3);font-weight:500;letter-spacing:-.01em;min-height:48px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--mono);font-size:20px;color:var(--muted);flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 0 22px;max-width:70ch;color:var(--muted)}
+
+.dash{width:100%;max-width:1100px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 30px 60px -40px rgba(11,13,16,.35);display:grid;grid-template-columns:200px minmax(0,1fr);overflow:hidden;text-align:left}
+.dash-side{background:var(--soft);border-right:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:14px;font-size:13px;color:var(--muted)}
+.dash-main{padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.dash-top{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.dash-card{border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.dash-card.wide{grid-column:1/-1}
+.dash .rr{grid-template-columns:minmax(0,110px) minmax(0,1fr) 32px}
+@media (max-width:760px){.dash{grid-template-columns:minmax(0,1fr)}.dash-side{display:none}}
+.thumb{height:150px;background:var(--soft);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.bar-i{display:block;width:24px;background:var(--line);border-radius:4px 4px 0 0}
+.view[hidden]{display:none!important}
+
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;color:var(--muted);cursor:pointer}
+.consent input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--accent)}
+.consent a{color:var(--ink)}
+.legal{max-width:760px;display:flex;flex-direction:column;gap:30px}
+.legal section{display:flex;flex-direction:column;gap:12px}
+.legal h2{font-size:var(--s4);letter-spacing:-.02em}
+.legal ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.legal p,.legal li{color:var(--muted)}
+.legal strong{color:var(--ink);font-weight:600}
+
+.hero-cad{width:min(100%,420px);margin:0 auto -8px}
+.hero-cad .cad-foot{justify-content:center}
+.hero-cad .cad-replay{display:none}
+.site-head .brand svg line,.site-head .brand svg polygon{stroke-dasharray:100;stroke-dashoffset:100;animation:brandDraw .8s cubic-bezier(.6,0,.2,1) forwards}
+.site-head .brand svg line{animation-delay:.15s}
+.site-head .brand svg polygon{animation-delay:.55s}
+.site-head .brand svg circle{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:brandDot .35s 1.05s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes brandDraw{to{stroke-dashoffset:0}}
+@keyframes brandDot{to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.site-head .brand svg *{animation:none!important;stroke-dashoffset:0!important;transform:none!important}}
+
+.hero-split{padding-top:clamp(36px,6vw,72px)}
+.hero-split .h1{font-size:clamp(40px,5.6vw,72px)}
+.hero-art .hero-cad{width:100%;max-width:500px;margin:0}
+.hero-art .cad-foot{justify-content:flex-start}
+@media (max-width:900px){.hero-art{order:-1}.hero-art .hero-cad{max-width:280px;margin:0 auto}.hero-art .cad-foot{justify-content:center}.hero-split{padding-top:20px}}
+.stack-art{max-width:600px}
+.stack{width:100%;height:auto;display:block;overflow:visible}
+.stack .guides line{stroke:var(--line);stroke-width:1;stroke-dasharray:4 4;opacity:0;transition:opacity .6s ease .9s}
+.stack.open .guides line{opacity:1}
+.stack g[data-k]{cursor:pointer;outline:none;transform:translateY(calc(var(--d) * -91px));transition:transform .9s cubic-bezier(.6,0,.2,1)}
+.stack.open g[data-k]{transform:translateY(0)}
+.stack .tp{fill:var(--surface);stroke:var(--ink);stroke-width:1;stroke-linejoin:round;transition:fill .35s ease}
+.stack .sl{fill:var(--soft);stroke:var(--ink);stroke-width:1;stroke-linejoin:round;transition:fill .35s ease}
+.stack .sr{fill:var(--line);stroke:var(--ink);stroke-width:1;stroke-linejoin:round;transition:fill .35s ease}
+.surface .stack .tp{fill:var(--bg)}
+.stack.lit-on .lit .tp{fill:var(--accent)}
+.stack.lit-on .lit .sl{fill:#C2481A}
+.stack.lit-on .lit .sr{fill:#9E3A14}
+.stack g[data-k]:hover .tp{stroke-width:2}
+.stack g[data-k]:focus-visible .tp{stroke:var(--accent);stroke-width:3}
+.stack .lb{opacity:0;transition:opacity .5s ease 1s}
+.stack.open .lb{opacity:1}
+.stack .lb line{stroke:var(--muted);stroke-width:1}
+.stack .ln{font-family:var(--mono);font-size:12px;font-weight:500;fill:var(--ink)}
+.stack .ls{font-family:var(--mono);font-size:10px;fill:var(--muted)}
+.stack.lit-on .lit .ls{fill:var(--accent)}
+@media (max-width:700px){.stack .lb{display:none}.stack{max-width:300px;margin:0 auto}}
+@media (prefers-reduced-motion:reduce){.stack g[data-k],.stack .lb,.stack .guides line,.stack .tp,.stack .sl,.stack .sr{transition:none}}
+
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.levels>div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.levels svg{width:100%;max-width:200px;height:auto;display:block;margin-bottom:6px}
+.levels .mono{font-size:12px;letter-spacing:.1em;color:var(--muted)}
+</style>
+
+</head>
+<body>
+<form name="contato" data-netlify="true" netlify-honeypot="bot-field" hidden><input type="text" name="bot-field"><input type="text" name="nome"><input type="text" name="empresa"><input type="text" name="email"><input type="text" name="desafio"><input type="text" name="estagio"><input type="text" name="prazo"><input type="text" name="consent"><input type="text" name="resumo"></form>
+<header class="site-head band">
+  <div class="head-row">
+    <a class="brand" href="#home" aria-label="Fulcro, página inicial">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><line pathLength="100" x1="10" y1="58" x2="90" y2="34" stroke="currentColor" stroke-width="5" stroke-linecap="square"/><polygon pathLength="100" points="34,55 24,70 44,70" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="34" cy="50.8" r="6.5" fill="var(--accent)"/></svg>
+      <span>Fulcro</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <nav class="nav" id="mainNav" aria-label="Principal">
+      <a href="#expertise">Expertise</a>
+      <a href="#metodo">Sobre e Método</a>
+      <a href="#experiencia">Experiência</a>
+      <a href="#contato">Contato</a>
+      <a class="btn" href="/raio-x/">Fazer o Raio-X</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- HOME -->
+<div class="view" data-view="home">
+
+  <section class="band"><div class="wrap hero-split">
+    <div class="split" style="align-items:center">
+      <div class="text">
+        <span class="eyebrow">Estratégia · inteligência · execução</span>
+        <h1 class="h1">Construímos as alavancas que fazem negócios crescer.</h1>
+        <p class="lead">Desmontamos a operação de marketing, vendas, dados e tecnologia para encontrar o fulcro, o ponto onde menos esforço gera mais resultado. Depois montamos de novo, medindo cada peça.</p>
+        <div class="actions">
+          <a class="btn accent" href="/raio-x/">Fazer o Raio-X gratuito</a>
+          <a class="btn ghost" href="#contato">Falar com um especialista</a>
+        </div>
+        <span class="note">Gratuito · 9 a 10 perguntas · cerca de 5 minutos · sem cartão</span>
+      </div>
+      <div class="art hero-art">
+      <div class="cad hero-cad" data-cad data-replay-on="home">
+        <svg class="cad-svg" viewBox="0 6 100 84" role="img" aria-label="Símbolo da Fulcro sendo desenhado como um desenho técnico: uma alavanca apoiada num ponto">
+              <defs><pattern id="heroGrid" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M5,0 L0,0 L0,5" fill="none" stroke="var(--line)" stroke-width=".2"/></pattern></defs>
+              <rect class="m-grid" x="0" y="6" width="100" height="84" fill="url(#heroGrid)"/>
+              <g class="m-guide" fill="none" stroke="var(--muted)" stroke-width=".25">
+                <line x1="2" y1="58" x2="100" y2="58" stroke-dasharray="1.6 1.2"/>
+                <line x1="34" y1="12" x2="34" y2="84" stroke-dasharray="1.6 1.2"/>
+                <line x1="16" y1="68" x2="62" y2="68" stroke-dasharray="1.6 1.2"/>
+                <circle cx="34" cy="50.8" r="25.06" stroke-dasharray="1.6 1.2"/>
+                <path d="M40,58 A30,30 0 0 0 38.73,49.38" stroke="var(--ink)" stroke-width=".35"/>
+              </g>
+              <g class="m-dim" font-family="Geist Mono, monospace" font-size="2.6" fill="var(--muted)">
+                <g fill="none" stroke="var(--muted)" stroke-width=".25"><line x1="10" y1="82" x2="90" y2="82"/><line x1="10" y1="80" x2="10" y2="84"/><line x1="34" y1="80" x2="34" y2="84"/><line x1="90" y1="80" x2="90" y2="84"/></g>
+                <text x="22" y="80.6" text-anchor="middle">esforço</text>
+                <text x="62" y="80.6" text-anchor="middle">resultado</text>
+                <text x="42" y="55.8">16,7°</text>
+                <text x="38" y="44.8">ponto de apoio</text>
+              </g>
+              <line class="m-line" pathLength="100" x1="10" y1="58" x2="90" y2="34" stroke="var(--ink)" stroke-width=".7" stroke-linecap="square"/>
+              <polygon class="m-tri" pathLength="100" points="34,54 25,68 43,68" fill="none" stroke="var(--ink)" stroke-width=".7"/>
+              <circle class="m-dot" cx="34" cy="50.8" r="2.8" fill="var(--accent)"/>
+              <g class="m-cross" fill="none" stroke="var(--accent)" stroke-width=".35"><line x1="26" y1="50.8" x2="42" y2="50.8"/><line x1="34" y1="42.8" x2="34" y2="58.8"/><circle cx="34" cy="50.8" r="5.5"/></g>
+            </svg>
+        <div class="cad-foot"><span class="mono cad-cap" aria-live="off">FULCRO · O PONTO DE APOIO</span><button type="button" class="cad-replay" data-replay>Ver de novo</button></div>
+      </div>
+      </div>
+    </div>
+  </div></section>
+  <section class="band proof"><div class="wrap">
+    <span class="eyebrow">Experiência do fundador, antes da Fulcro</span>
+    <div class="facts">
+      <div><span class="v">Milhões</span><span class="muted">De leads na base gerenciada</span></div>
+      <div><span class="v">7</span><span class="muted">Canais de relacionamento integrados</span></div>
+      <div><span class="v">4</span><span class="muted">Modelos preditivos de propensão e lead scoring em produção</span></div>
+      <div><span class="v">30+</span><span class="muted">Jornadas de relacionamento automatizadas</span></div>
+    </div>
+    <span class="note">Números da experiência profissional do fundador, sem dados financeiros nem nome da empresa. Não são resultados de clientes da Fulcro.</span>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <div class="head"><span class="eyebrow">Sintomas</span><h2 class="h2">Quando crescer passa a exigir cada vez mais força.</h2></div>
+    <div class="trio">
+      <div><span class="t">A receita depende do próximo lançamento.</span><p class="muted">Cada mês começa do zero, e a base que já comprou rende pouco.</p></div>
+      <div><span class="t">Ninguém confia no número do CRM.</span><p class="muted">Marketing, vendas e CS discutem de quem é o lead em vez de vender juntos.</p></div>
+      <div><span class="t">Crescer exige contratar na mesma proporção.</span><p class="muted">Cada meta nova vira mais gente, mais ferramenta e mais custo fixo.</p></div>
+    </div>
+  </div></section>
+  <section class="band surface"><div class="wrap">
+    <div class="head"><span class="eyebrow">Para quem</span><h2 class="h2">Dois tipos de negócio, o mesmo método.</h2><p class="lead">O Raio-X pergunta logo no início qual é o seu caso e adapta o resto.</p></div>
+    <div class="routes">
+      <div class="route">
+        <span class="eyebrow">Creator Business</span>
+        <span class="h3">Seu negócio nasceu de uma audiência e já vende.</span>
+        <span class="muted">Monetização, recorrência, CRM e Lifecycle para que a receita dependa menos do próximo lançamento.</span>
+      </div>
+      <div class="route dark">
+        <span class="eyebrow">Corporate Growth</span>
+        <span class="h3">Sua empresa tem clientes, receita e quer o próximo estágio.</span>
+        <span class="muted">Operações de receita, CRM, dados e automação conectados para crescer com produtividade.</span>
+      </div>
+    </div>
+  </div></section>
+  <section class="band surface"><div class="wrap">
+    <div class="head"><span class="eyebrow">Expertise</span><h2 class="h2">Quatro competências desenhadas como um só sistema.</h2><p class="lead">Em geral, cada uma é contratada de um fornecedor diferente. Aqui elas são camadas da mesma operação. Escolha um pilar para ver o que ele cobre.</p></div>
+    <div class="mech" id="mech">
+      <div class="mech-tabs" role="tablist" aria-label="Pilares">
+        <button type="button" role="tab" id="mt-growth" data-k="growth" aria-selected="false">Growth &amp; Revenue Strategy</button>
+        <button type="button" role="tab" id="mt-crm" data-k="crm" aria-selected="true">CRM &amp; Revenue Operations</button>
+        <button type="button" role="tab" id="mt-data" data-k="data" aria-selected="false">Data &amp; Intelligence</button>
+        <button type="button" role="tab" id="mt-ai" data-k="ai" aria-selected="false">AI &amp; Automation</button>
+      </div>
+      <div class="split" style="align-items:center">
+        <div class="art stack-art">
+          <svg id="stack" class="stack" viewBox="0 0 700 560" role="img" aria-label="Vista explodida dos quatro pilares da Fulcro; o pilar escolhido acende">
+          <g class="guides"><line x1="130" y1="120" x2="130" y2="447"/><line x1="470" y1="120" x2="470" y2="447"/><line x1="300" y1="205" x2="300" y2="532"/></g>
+          <g data-k="ai" style="--d:1.5" tabindex="0" role="button" aria-label="04 Ai &amp; Automation">
+            <polygon class="sl" points="130,435 300,520 300,532 130,447"/><polygon class="sr" points="300,520 470,435 470,447 300,532"/><polygon class="tp" points="300,350 470,435 300,520 130,435"/>
+            <g class="lb"><line x1="474" y1="435" x2="496" y2="435"/><text class="ln" x="502" y="427">04</text><text class="ln" x="502" y="441">AI &amp; AUTOMATION</text><text class="ls" x="502" y="456">processos · integrações · agentes</text></g>
+          </g>
+          <g data-k="data" style="--d:0.5" tabindex="0" role="button" aria-label="03 Data &amp; Intelligence">
+            <polygon class="sl" points="130,330 300,415 300,427 130,342"/><polygon class="sr" points="300,415 470,330 470,342 300,427"/><polygon class="tp" points="300,245 470,330 300,415 130,330"/>
+            <g class="lb"><line x1="474" y1="330" x2="496" y2="330"/><text class="ln" x="502" y="322">03</text><text class="ln" x="502" y="336">DATA &amp; INTELLIGENCE</text><text class="ls" x="502" y="351">warehouse · modelos · experimentos</text></g>
+          </g>
+          <g data-k="crm" style="--d:-0.5" tabindex="0" role="button" aria-label="02 Crm &amp; Revenue Operations">
+            <polygon class="sl" points="130,225 300,310 300,322 130,237"/><polygon class="sr" points="300,310 470,225 470,237 300,322"/><polygon class="tp" points="300,140 470,225 300,310 130,225"/>
+            <g class="lb"><line x1="474" y1="225" x2="496" y2="225"/><text class="ln" x="502" y="217">02</text><text class="ln" x="502" y="231">CRM &amp; REVENUE OPERATIONS</text><text class="ls" x="502" y="246">Lifecycle · pipeline · forecasting</text></g>
+          </g>
+          <g data-k="growth" style="--d:-1.5" tabindex="0" role="button" aria-label="01 Growth &amp; Revenue Strategy">
+            <polygon class="sl" points="130,120 300,205 300,217 130,132"/><polygon class="sr" points="300,205 470,120 470,132 300,217"/><polygon class="tp" points="300,35 470,120 300,205 130,120"/>
+            <g class="lb"><line x1="474" y1="120" x2="496" y2="120"/><text class="ln" x="502" y="112">01</text><text class="ln" x="502" y="126">GROWTH &amp; REVENUE STRATEGY</text><text class="ls" x="502" y="141">ofertas · funis · unit economics</text></g>
+          </g>
+          </svg>
+        </div>
+        <div class="text mech-text" id="mechText" aria-live="polite"></div>
+      </div>
+    </div>
+    <a class="textlink" href="#expertise" style="align-self:flex-start">Ver todas as competências</a>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <div class="head"><span class="eyebrow">O Método Arquimedes</span><h2 class="h2">Descobrir, construir, ampliar.</h2></div>
+    <div class="moves">
+      <div><span class="n">1</span><span class="h3">Descobrimos as oportunidades</span><p class="muted">Diagnóstico do negócio e priorização pelo valor econômico de cada alavanca.</p></div>
+      <div><span class="n">2</span><span class="h3">Construímos as alavancas</span><p class="muted">Arquitetura e implementação: processos, CRM, dados, integrações e automações em produção.</p></div>
+      <div><span class="n">3</span><span class="h3">Mensuramos e ampliamos</span><p class="muted">Acompanhamos os indicadores, corrigimos o que precisa e expandimos o que funciona.</p></div>
+    </div>
+    <a class="textlink" href="#metodo" style="align-self:flex-start">Conhecer o método completo</a>
+  </div></section>
+  <section class="band surface"><div class="wrap">
+    <div class="head"><span class="eyebrow">Raio-X gratuito</span><h2 class="h2">Em que nível de alavanca está o seu negócio?</h2><p class="lead">De 9 a 10 perguntas, cerca de 5 minutos, sem cartão. O resultado mostra o nível de cada área e as três alavancas com mais espaço para crescer.</p></div>
+    <div class="levels"><div><svg viewBox="0 0 100 60" aria-hidden="true"><line x1="8" y1="46" x2="92" y2="26" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="square"/><polygon points="50.0,38.6 43.0,54 57.0,54" fill="none" stroke="var(--ink)" stroke-width="1.4"/><circle cx="50.0" cy="36.0" r="2.6" fill="var(--accent)"/><line x1="4" y1="54" x2="96" y2="54" stroke="var(--line)" stroke-width=".8"/></svg><span class="mono">NÍVEL 1 · 0 a 33</span><span class="h3">Esforço bruto</span><p class="muted">O crescimento depende de força: mais gente, mais campanha, mais horas.</p></div><div><svg viewBox="0 0 100 60" aria-hidden="true"><line x1="8" y1="46" x2="92" y2="26" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="square"/><polygon points="40.0,41.0 33.0,54 47.0,54" fill="none" stroke="var(--ink)" stroke-width="1.4"/><circle cx="40.0" cy="38.4" r="2.6" fill="var(--accent)"/><line x1="4" y1="54" x2="96" y2="54" stroke="var(--line)" stroke-width=".8"/></svg><span class="mono">NÍVEL 2 · 34 a 59</span><span class="h3">Primeiro apoio</span><p class="muted">Já existem processos e ferramentas, mas as áreas ainda não funcionam como um sistema.</p></div><div><svg viewBox="0 0 100 60" aria-hidden="true"><line x1="8" y1="46" x2="92" y2="26" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="square"/><polygon points="31.0,43.1 24.0,54 38.0,54" fill="none" stroke="var(--ink)" stroke-width="1.4"/><circle cx="31.0" cy="40.5" r="2.6" fill="var(--accent)"/><line x1="4" y1="54" x2="96" y2="54" stroke="var(--line)" stroke-width=".8"/></svg><span class="mono">NÍVEL 3 · 60 a 84</span><span class="h3">Alavanca montada</span><p class="muted">O sistema funciona e é medido. O próximo ganho vem de otimizar e automatizar.</p></div><div><svg viewBox="0 0 100 60" aria-hidden="true"><line x1="8" y1="46" x2="92" y2="26" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="square"/><polygon points="22.0,45.3 15.0,54 29.0,54" fill="none" stroke="var(--ink)" stroke-width="1.4"/><circle cx="22.0" cy="42.7" r="2.6" fill="var(--accent)"/><line x1="4" y1="54" x2="96" y2="54" stroke="var(--line)" stroke-width=".8"/></svg><span class="mono">NÍVEL 4 · 85 a 100</span><span class="h3">Alavanca em escala</span><p class="muted">A operação cresce mais rápido que a equipe. O desafio é manter e ampliar.</p></div></div>
+    <p class="muted" style="max-width:62ch">Quanto mais perto da carga fica o ponto de apoio, menos força é preciso para mover o mesmo peso. O trabalho da Fulcro é mover esse ponto.</p>
+    <div class="actions"><a class="btn accent" href="/raio-x/">Descobrir meu nível</a></div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <div class="head"><span class="eyebrow">Perguntas frequentes</span><h2 class="h2">Antes de conversar.</h2></div>
+    <div class="faq" data-faq></div>
+  </div></section>
+  <section class="band inverse"><div class="wrap">
+    <div class="final">
+      <span class="eyebrow">Próximo passo</span>
+      <h2 class="h2" style="max-width:820px">Descubra onde estão as alavancas do seu negócio.</h2>
+      <p class="lead">O Raio-X leva cerca de cinco minutos e mostra o seu nível em cada área com sugestões de por onde começar. Se você já sabe o que precisa, fale direto com a gente.</p>
+      <div class="actions"><a class="btn accent" href="/raio-x/">Fazer o Raio-X</a><a class="btn ghost" href="#contato">Falar sobre um projeto</a></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ESCOLHA DO RAIO-X -->
+<div class="view" data-view="raio-x" hidden>
+  <section class="band"><div class="wrap">
+    <div class="head"><span class="eyebrow">Raio-X gratuito</span><h1 class="h2">Qual Raio-X faz sentido para o seu negócio?</h1><p class="lead">São perguntas objetivas sobre como a operação funciona hoje. No fim, você vê a maturidade de cada área e as oportunidades mais prováveis. Não estimamos receita nem retorno a partir de respostas rápidas.</p></div>
+    <div class="routes">
+      <a class="route" href="/creator/"><span class="eyebrow">Creator Business</span><span class="h3">Raio-X de Crescimento</span><span class="muted">Monetização, aquisição, conversão, Customer Lifecycle, operações e dados.</span><span class="textlink" style="align-self:flex-start">Começar <span class="arrow" aria-hidden="true">→</span></span></a>
+      <a class="route dark" href="/corporate/"><span class="eyebrow">Corporate Growth</span><span class="h3">Raio-X de Performance</span><span class="muted">Growth, Marketing Ops, Sales Ops, CRM, Revenue Operations, dados e automação.</span><span class="textlink" style="align-self:flex-start">Começar <span class="arrow" aria-hidden="true">→</span></span></a>
+    </div>
+  </div></section>
+</div>
+
+<!-- EXPERTISE -->
+<div class="view" data-view="expertise" hidden>
+  <section class="band"><div class="wrap">
+    <div class="head"><span class="eyebrow">Expertise</span><h1 class="h1">Quatro pilares, uma entrega integrada.</h1><p class="lead">Cada projeto combina os pilares de que a oportunidade precisa. Não vendemos ferramentas nem horas soltas.</p></div>
+  </div></section>
+  <section class="band surface"><div class="wrap">
+    <div class="rows">
+      <div class="row"><span class="k">Growth &amp; Revenue Strategy</span><div style="display:flex;flex-direction:column;gap:10px"><p>Identificar, estruturar e priorizar oportunidades de crescimento e monetização.</p><p class="muted"><strong style="color:var(--ink);font-weight:500">Resultado esperado.</strong> Adquirir, converter e monetizar com sustentabilidade econômica.</p></div><span class="tags">Growth strategy · Aquisição, ativação, conversão e expansão · Funis e CRO · Monetização · CAC, LTV e unit economics · Produtos, ofertas e canais · Testes A/B · Priorização por impacto</span></div>
+      <div class="row"><span class="k">CRM &amp; Revenue Operations</span><div style="display:flex;flex-direction:column;gap:10px"><p>Integrar relacionamento, marketing, vendas e receita ao longo de toda a jornada do cliente.</p><p class="muted"><strong style="color:var(--ink);font-weight:500">Resultado esperado.</strong> Operações isoladas transformadas em um sistema de receita.</p></div><span class="tags">Customer Lifecycle · CRM Marketing · Marketing Automation · Segmentação e RFM · Churn e retenção · Marketing Ops · Sales Ops · Lead scoring e routing · RevOps · Forecasting · GTM Ops</span></div>
+      <div class="row"><span class="k">Data &amp; Intelligence</span><div style="display:flex;flex-direction:column;gap:10px"><p>Transformar dados em infraestrutura, inteligência e capacidade de decisão.</p><p class="muted"><strong style="color:var(--ink);font-weight:500">Resultado esperado.</strong> Decisões melhores e oportunidades visíveis.</p></div><span class="tags">Arquitetura de dados · Data e Analytics Engineering · Data warehouse · SQL, Python e dbt · BI executivo · Governança e qualidade · Modelos preditivos · Forecasting · Inferência causal</span></div>
+      <div class="row"><span class="k">AI &amp; Automation</span><div style="display:flex;flex-direction:column;gap:10px"><p>Ampliar a capacidade operacional com automações, integrações e inteligência artificial.</p><p class="muted"><strong style="color:var(--ink);font-weight:500">Resultado esperado.</strong> Mais produtividade sem crescimento proporcional da estrutura.</p></div><span class="tags">Diagnóstico de automação · Processos empresariais · APIs e integrações · n8n e Make · IA em vendas e marketing · Agentes e assistentes · Enriquecimento de dados · Modelos em produção</span></div>
+    </div>
+  </div></section>
+  <section class="band inverse"><div class="wrap"><div class="final"><h2 class="h2">Não sabe por qual pilar começar?</h2><p class="lead">O Raio-X mostra a maturidade de cada área e onde estão as oportunidades mais prováveis.</p><div class="actions"><a class="btn accent" href="/raio-x/">Fazer o Raio-X</a><a class="btn ghost" href="#contato">Falar sobre um projeto</a></div></div></div></section>
+</div>
+
+<!-- MÉTODO -->
+<div class="view" data-view="metodo" hidden>
+  <section class="band"><div class="wrap">
+    <div class="split">
+      <div class="text">
+        <span class="eyebrow">Sobre e método</span>
+        <h1 class="h1">Antes de aplicar força, encontramos o ponto de apoio.</h1>
+        <p class="lead">A Fulcro existe para ampliar a capacidade de crescimento dos negócios. Unimos estratégia, inteligência e execução em um método que vai da oportunidade à operação funcionando.</p>
+      </div>
+      <div class="art">
+        <div class="cad" data-cad data-replay-on="metodo">
+          <svg id="cadSvg" class="cad-svg" viewBox="0 6 100 84" role="img" aria-label="Animação técnica do símbolo da Fulcro: uma alavanca apoiada num ponto">
+            <defs><pattern id="cadGrid" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M5,0 L0,0 L0,5" fill="none" stroke="var(--line)" stroke-width=".2"/></pattern></defs>
+            <rect class="m-grid" x="0" y="6" width="100" height="84" fill="url(#cadGrid)"/>
+            <g class="m-guide" fill="none" stroke="var(--muted)" stroke-width=".25">
+              <line x1="2" y1="58" x2="100" y2="58" stroke-dasharray="1.6 1.2"/>
+              <line x1="34" y1="12" x2="34" y2="84" stroke-dasharray="1.6 1.2"/>
+              <line x1="16" y1="68" x2="62" y2="68" stroke-dasharray="1.6 1.2"/>
+              <circle cx="34" cy="50.8" r="25.06" stroke-dasharray="1.6 1.2"/>
+              <path d="M40,58 A30,30 0 0 0 38.73,49.38" stroke="var(--ink)" stroke-width=".35"/>
+            </g>
+            <g class="m-dim" font-family="Geist Mono, monospace" font-size="2.6" fill="var(--muted)">
+              <g fill="none" stroke="var(--muted)" stroke-width=".25"><line x1="10" y1="82" x2="90" y2="82"/><line x1="10" y1="80" x2="10" y2="84"/><line x1="34" y1="80" x2="34" y2="84"/><line x1="90" y1="80" x2="90" y2="84"/></g>
+              <text x="22" y="80.6" text-anchor="middle">esforço</text>
+              <text x="62" y="80.6" text-anchor="middle">resultado</text>
+              <text x="42" y="55.8">16,7°</text>
+              <text x="38" y="44.8">ponto de apoio</text>
+            </g>
+            <line class="m-line" pathLength="100" x1="10" y1="58" x2="90" y2="34" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="square"/>
+            <polygon class="m-tri" pathLength="100" points="34,54 25,68 43,68" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+            <circle class="m-dot" cx="34" cy="50.8" r="3.2" fill="var(--accent)"/>
+            <g class="m-cross" fill="none" stroke="var(--accent)" stroke-width=".35"><line x1="26" y1="50.8" x2="42" y2="50.8"/><line x1="34" y1="42.8" x2="34" y2="58.8"/><circle cx="34" cy="50.8" r="5.5"/></g>
+          </svg>
+          <div class="cad-foot"><span class="mono cad-cap" id="cadCap" aria-live="off">FULCRO · O PONTO DE APOIO</span><button type="button" class="cad-replay" id="cadReplay" data-replay>Ver de novo</button></div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+  <section class="band surface"><div class="wrap" style="padding-block:48px">
+    <div class="trio">
+        <div><span class="t">Estratégia</span><p class="muted">Entender o negócio, encontrar oportunidades e definir prioridades.</p></div>
+        <div><span class="t">Inteligência</span><p class="muted">Dados, análises e modelos orientando cada decisão.</p></div>
+        <div><span class="t">Execução</span><p class="muted">Sistemas, processos e automações implementados de verdade.</p></div>
+      </div>
+  </div></section>
+  <section class="band surface"><div class="wrap">
+    <div class="head"><span class="eyebrow">O método em cinco etapas</span><h2 class="h2">Diagnosticar, priorizar, arquitetar, implementar, mensurar e escalar.</h2></div>
+    <div class="steps">
+      <div><span class="n">01</span><span class="t">Diagnosticar</span><p class="muted">Modelo econômico, jornada do cliente, processos, sistemas, estrutura comercial e indicadores.</p><span class="note">Entregáveis · mapa da operação, auditoria de CRM e dados, linha de base de indicadores</span></div>
+      <div class="hl"><span class="n">02</span><span class="t">Priorizar</span><p class="muted">Potencial econômico, esforço, custo, risco e viabilidade de cada oportunidade.</p><span class="note">Entregáveis · matriz de priorização, tese de impacto por alavanca</span></div>
+      <div><span class="n">03</span><span class="t">Arquitetar</span><p class="muted">Estratégia, processos, arquitetura de dados e integrações prontos para execução.</p><span class="note">Entregáveis · desenho da solução, especificações, plano de implementação</span></div>
+      <div><span class="n">04</span><span class="t">Implementar</span><p class="muted">Growth, CRM, Lifecycle, Sales Ops, RevOps, dados, IA e automação em produção.</p><span class="note">Entregáveis · jornadas, pipelines, integrações, modelos e automações funcionando</span></div>
+      <div><span class="n">05</span><span class="t">Mensurar e escalar</span><p class="muted">Medir os resultados, otimizar e ampliar o que funciona para novas áreas.</p><span class="note">Entregáveis · painel de indicadores, rotina de otimização, plano de expansão</span></div>
+    </div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <div class="head"><span class="eyebrow">Formas de contratação</span><h2 class="h2">Do diagnóstico à liderança fracionada.</h2></div>
+    <div class="builds">
+      <div><span class="t">Diagnóstico estratégico</span><p class="muted">Avaliação de oportunidades em Growth, CRM, operação comercial, dados e tecnologia.</p></div>
+      <div><span class="t">Sprint de transformação</span><p class="muted">45 a 60 dias, entregáveis definidos e uma primeira melhoria implementada.</p></div>
+      <div><span class="t">Projeto de implementação</span><p class="muted">Escopo fechado para sistemas, processos, integrações e modelos.</p></div>
+      <div><span class="t">Consultoria recorrente</span><p class="muted">Indicadores, priorização e evolução contínua das soluções.</p></div>
+      <div><span class="t">Fractional Leadership</span><p class="muted">Liderança fracionada em Growth, CRM, Dados, Sales Ops ou RevOps.</p></div>
+      <div><span class="t">Projetos especializados</span><p class="muted">Engenharia de dados, machine learning, automações e IA.</p></div>
+    </div>
+  </div></section>
+  <section class="band inverse"><div class="wrap"><div class="final"><h2 class="h2">Vamos começar pelo diagnóstico?</h2><div class="actions"><a class="btn accent" href="/raio-x/">Fazer o Raio-X</a><a class="btn ghost" href="#contato">Falar sobre um projeto</a></div></div></div></section>
+</div>
+
+<!-- EXPERIÊNCIA -->
+<div class="view" data-view="experiencia" hidden>
+  <section class="band"><div class="wrap">
+    <div class="founder">
+      <div class="photo" aria-hidden="true" style="border-style:solid"><svg viewBox="0 0 100 100" style="width:46%;height:auto"><line x1="10" y1="58" x2="90" y2="34" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="square"/><polygon points="34,54 25,68 43,68" fill="none" stroke="var(--ink)" stroke-width="2.4"/><circle cx="34" cy="50.8" r="3.6" fill="var(--accent)"/></svg></div>
+      <div class="text">
+        <span class="eyebrow">Experiência</span>
+        <h1 class="h2">Davi</h1>
+        <p class="lead">Fundador da Fulcro. Quatro anos em dados e CRM, de analista de BI a líder da área de CRM numa empresa de mídia digital por assinatura, com formação em Estatística na UNESP.</p>
+        <div class="facts">
+          <div><span class="v">30+</span><span class="muted">Jornadas automatizadas</span></div>
+          <div><span class="v">4</span><span class="muted">Modelos preditivos em produção</span></div>
+          <div><span class="v">Milhões</span><span class="muted">De leads na base gerenciada</span></div>
+        </div>
+        <p class="note">Números da experiência profissional do fundador, sem dados financeiros nem nome da empresa. Não são resultados de clientes da Fulcro.</p>
+      </div>
+    </div>
+  </div></section>
+  <section class="band surface"><div class="wrap">
+    <div class="head"><span class="eyebrow">O que já foi construído</span><h2 class="h2">Experiências que sustentam o método.</h2></div>
+    <div class="rows">
+      <div class="row"><span class="k">Área de CRM construída do zero</span><p>Estruturou a operação de CRM com o CDP Insider, com mais de 30 jornadas de relacionamento em 7 canais e segmentação RFM bidimensional em 8 estágios de jornada.</p><span class="tags">Mídia digital por assinatura · liderança de CRM · 2023 até hoje</span></div>
+      <div class="row"><span class="k">Modelos de propensão em produção</span><p>Colocou em produção um modelo de reativação de clientes que quase triplicou a conversão da reativação. Desenvolveu modelos de lead scoring servidos por API e monitora o desempenho dos modelos em produção.</p><span class="tags">LightGBM · modelo hierárquico Beta-Binomial · Python</span></div>
+      <div class="row"><span class="k">Previsão de receita</span><p>Construiu a previsão de receita do CRM comparando seis métodos estatísticos.</p><span class="tags">Estatística aplicada · BigQuery</span></div>
+      <div class="row"><span class="k">Infraestrutura de dados</span><p>Participou da construção do data warehouse corporativo, com camadas de staging, intermediate e mart.</p><span class="tags">BigQuery · dbt Cloud · SQL</span></div>
+      <div class="row"><span class="k">BI e operação comercial</span><p>Começou como analista de BI, apoiando a área comercial com análise e inteligência de vendas.</p><span class="tags">Mídia digital por assinatura · dez/2021 a ago/2023</span></div>
+      <div class="row"><span class="k">Formação de equipe</span><p>Treinou dois analistas na rotina de CRM e dados.</p><span class="tags">Gestão de pessoas</span></div>
+    </div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <div class="head"><span class="eyebrow">Exemplos de entregáveis</span><h2 class="h2">O que o cliente recebe ao longo de um projeto.</h2></div>
+    <div class="builds">
+      <div><span class="p">Diagnosticar</span><span class="t">Mapa da operação de receita</span><p class="muted">Jornada, sistemas, dados e indicadores em um único documento.</p></div>
+      <div><span class="p">Priorizar</span><span class="t">Matriz de alavancas</span><p class="muted">Oportunidades ordenadas por valor, esforço e risco.</p></div>
+      <div><span class="p">Arquitetar</span><span class="t">Desenho da solução</span><p class="muted">Processos, integrações e arquitetura de dados especificados.</p></div>
+      <div><span class="p">Implementar</span><span class="t">Operação em produção</span><p class="muted">Jornadas, pipelines, modelos e automações funcionando.</p></div>
+      <div><span class="p">Mensurar</span><span class="t">Painel de indicadores</span><p class="muted">Linha de base, metas e acompanhamento recorrente.</p></div>
+      <div><span class="p">Escalar</span><span class="t">Plano de expansão</span><p class="muted">O que replicar, em que ordem e com quais recursos.</p></div>
+    </div>
+  </div></section>
+  <section class="band inverse"><div class="wrap"><div class="final"><h2 class="h2">Quer ver como isso se aplica ao seu negócio?</h2><div class="actions"><a class="btn accent" href="/raio-x/">Fazer o Raio-X</a><a class="btn ghost" href="#contato">Falar sobre um projeto</a></div></div></div></section>
+</div>
+
+<!-- CONTATO -->
+<div class="view" data-view="contato" hidden>
+  <section class="band"><div class="wrap">
+    <div class="split" style="align-items:flex-start">
+      <div class="text">
+        <span class="eyebrow">Contato</span>
+        <h1 class="h1">Vamos falar sobre o seu projeto.</h1>
+        <p class="lead">Conte em poucas linhas o desafio, o estágio da empresa e quando pretende começar. Respondemos com uma proposta de conversa estratégica.</p>
+        <div class="panel"><span class="eyebrow">Contato direto</span><span class="mono" style="user-select:all">davi@fulcrogroup.com.br</span></div>
+      </div>
+      <div class="art" style="max-width:none;flex-basis:480px">
+        <form class="form" id="contactForm" novalidate></form>
+        <div id="contactDone" hidden></div>
+      </div>
+    </div>
+  </div></section>
+</div>
+
+<!-- PRIVACIDADE -->
+<div class="view" data-view="privacidade" hidden>
+  <section class="band"><div class="wrap">
+    <div class="head"><span class="eyebrow">LGPD · Lei 13.709/2018</span><h1 class="h1" style="font-size:var(--s5)">Política de privacidade</h1><p class="lead">Como a Fulcro coleta, usa e protege os seus dados. Última atualização em 10 de novembro de 2026.</p></div>
+    <div class="legal">
+      <section><h2>1. Quem é responsável pelos seus dados</h2>
+        <p>A Fulcro é uma consultoria de crescimento conduzida por Davi, que atua como controlador dos dados tratados neste site e nos contatos comerciais da consultoria. Enquanto a Fulcro não tiver CNPJ próprio, o controlador é o fundador, como pessoa física.</p>
+        <p>O encarregado pelo tratamento de dados é o próprio fundador, pelo e-mail <strong>davi@fulcrogroup.com.br</strong>.</p></section>
+      <section><h2>2. Quais dados coletamos</h2>
+        <ul>
+          <li><strong>Dados que você informa.</strong> Nome, e-mail, empresa ou negócio, WhatsApp (opcional), as respostas do Raio-X, as respostas do formulário de qualificação e as mensagens que você enviar.</li>
+          <li><strong>Origem da visita.</strong> Os parâmetros do link pelo qual você chegou, como origem, campanha e referência. Servem para sabermos qual canal trouxe o contato.</li>
+          <li><strong>Prospecção profissional.</strong> Quando nós entramos em contato primeiro, usamos dados profissionais que você tornou públicos, como nome, cargo, empresa e perfil no LinkedIn.</li>
+        </ul>
+        <p>Não pedimos dados sensíveis, como saúde, religião ou opinião política. Pedimos que você não os escreva nos campos abertos.</p></section>
+      <section><h2>3. Para que usamos e com qual base legal</h2>
+        <ul>
+          <li><strong>Mostrar o resultado do Raio-X e conversar sobre um possível projeto.</strong> Base legal: procedimentos preliminares a um contrato, a seu pedido (art. 7º, V).</li>
+          <li><strong>Enviar o resultado por e-mail e comunicações sobre crescimento, CRM e dados.</strong> Base legal: consentimento (art. 7º, I), que você pode retirar a qualquer momento.</li>
+          <li><strong>Prospecção comercial entre empresas e melhoria do site.</strong> Base legal: legítimo interesse (art. 7º, IX). Usamos só dados profissionais, e você pode pedir para não receber mais contato.</li>
+          <li><strong>Cumprir obrigações legais e fiscais.</strong> Base legal: cumprimento de obrigação legal (art. 7º, II).</li>
+        </ul></section>
+      <section><h2>4. Com quem compartilhamos</h2>
+        <p>Não vendemos nem alugamos dados. Compartilhamos apenas com fornecedores que processam os dados em nosso nome, como os serviços de e-mail, CRM, agenda e hospedagem do site, sempre limitados à finalidade contratada. Também podemos compartilhar dados com autoridades quando a lei exigir.</p></section>
+      <section><h2>5. Transferência para outros países</h2>
+        <p>Alguns desses fornecedores podem armazenar dados em servidores fora do Brasil. Nesses casos, a transferência segue o art. 33 da LGPD e a regulamentação da ANPD, com as garantias contratuais oferecidas pelos fornecedores.</p></section>
+      <section><h2>6. Por quanto tempo guardamos</h2>
+        <p>Dados de quem fez o Raio-X ou entrou em contato e não se tornou cliente ficam guardados por até 24 meses depois do último contato e então são excluídos ou anonimizados. Dados de clientes ficam pelo tempo do contrato e pelos prazos exigidos em lei, como os prazos fiscais.</p></section>
+      <section><h2>7. Seus direitos</h2>
+        <p>Pelo art. 18 da LGPD, você pode pedir a qualquer momento:</p>
+        <ul>
+          <li>Confirmação de que tratamos seus dados e acesso a eles.</li>
+          <li>Correção de dados incompletos ou desatualizados.</li>
+          <li>Anonimização, bloqueio ou exclusão de dados desnecessários ou tratados em desacordo com a lei.</li>
+          <li>Portabilidade dos dados para outro fornecedor.</li>
+          <li>Informação sobre com quem compartilhamos os dados.</li>
+          <li>Retirada do consentimento e oposição a tratamentos baseados em legítimo interesse.</li>
+        </ul>
+        <p>Envie o pedido para davi@fulcrogroup.com.br. Respondemos em até 15 dias. Se recebeu uma mensagem nossa de prospecção e não quer mais contato, basta responder pedindo para sair, e removemos seus dados da lista. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p></section>
+      <section><h2>8. Cookies e tecnologias de terceiros</h2>
+        <p>Este site não usa cookies de publicidade nem ferramentas de rastreamento. As fontes do texto são carregadas do Google Fonts, que recebe o endereço IP do seu navegador para entregar os arquivos. Se passarmos a usar alguma ferramenta de análise de audiência, esta política será atualizada antes, com aviso no site.</p></section>
+      <section><h2>9. Segurança</h2>
+        <p>Usamos ferramentas com criptografia na transmissão e autenticação em dois fatores. O acesso aos dados fica restrito a quem conduz o atendimento. Se acontecer um incidente de segurança com risco relevante para você, comunicaremos você e a ANPD, como a lei determina.</p></section>
+      <section><h2>10. Mudanças nesta política</h2>
+        <p>Podemos atualizar esta política quando mudarem os serviços ou a lei. A data no topo indica a versão em vigor. Mudanças relevantes serão avisadas no site.</p></section>
+    </div>
+  </div></section>
+</div>
+
+</main>
+
+<a class="mcta" id="mcta" href="/raio-x/">Fazer o Raio-X gratuito</a>
+
+<footer class="foot band"><div class="wrap">
+  <div class="foot-cols">
+    <div><span class="brand" style="font-size:18px"><svg viewBox="0 0 100 100" aria-hidden="true" style="width:24px;height:24px"><line x1="10" y1="58" x2="90" y2="34" stroke="currentColor" stroke-width="6" stroke-linecap="square"/><polygon points="34,55 24,70 44,70" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="34" cy="50.8" r="7" fill="var(--accent)"/></svg>Fulcro</span><span class="muted" style="max-width:280px">Estratégia, inteligência e execução para construir alavancas de crescimento.</span></div>
+    <div><span class="eyebrow">Soluções</span><a href="/creator/">Creator Business</a><a href="/corporate/">Corporate Growth</a><a href="/raio-x/">Raio-X</a></div>
+    <div><span class="eyebrow">Consultoria</span><a href="#expertise">Expertise</a><a href="#metodo">Sobre e Método</a><a href="#experiencia">Experiência</a><a href="#contato">Contato</a><a href="#privacidade">Política de privacidade</a></div>
+  </div>
+  <span class="note">© 2026 Fulcro · <a href="/#privacidade">Política de privacidade</a></span>
+</div></footer>
+
+<script>
+(function(){
+  var VIEWS=["home","raio-x","expertise","metodo","experiencia","contato","privacidade"];
+  var menuBtn=document.getElementById("menuBtn"), nav=document.getElementById("mainNav");
+  menuBtn.addEventListener("click",function(){var o=nav.classList.toggle("open");menuBtn.setAttribute("aria-expanded",o?"true":"false");});
+  function show(){
+    var h=(location.hash||"").replace("#","");
+    if(VIEWS.indexOf(h)<0) h="home";
+    document.querySelectorAll(".view").forEach(function(v){v.hidden=v.getAttribute("data-view")!==h;});
+    nav.querySelectorAll("a").forEach(function(a){
+      var t=a.getAttribute("href").slice(1);
+      var cur=(t===h)||(t==="raio-x"&&h.indexOf("raio-x")===0);
+      if(cur) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
+    });
+    nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded","false");
+    document.getElementById("mcta").hidden=(h.indexOf("raio-x")===0||h==="contato");
+    window.scrollTo(0,0);
+    var titles={"home":"Fulcro · Consultoria de crescimento","creator-business":"Fulcro · Creator Business","corporate-growth":"Fulcro · Corporate Growth","expertise":"Fulcro · Expertise","metodo":"Fulcro · Sobre e Método","experiencia":"Fulcro · Experiência","contato":"Fulcro · Contato","privacidade":"Fulcro · Política de privacidade","raio-x":"Fulcro · Raio-X","raio-x-creator":"Fulcro · Raio-X de Crescimento","raio-x-corporate":"Fulcro · Raio-X de Performance"};
+    document.title=titles[h]||"Fulcro";
+  }
+  window.addEventListener("hashchange",show);
+
+  /* ---------- dados do Raio-X ---------- */
+  var LEVELS=[[34,"Esforço bruto","O crescimento depende de força: mais gente, mais campanha, mais horas."],[60,"Primeiro apoio","Já existem processos e ferramentas, mas as áreas ainda não funcionam como um sistema."],[85,"Alavanca montada","O sistema funciona e é medido. O próximo ganho vem de otimizar e automatizar."],[101,"Alavanca em escala","A operação cresce mais rápido que a equipe. O desafio é manter e ampliar."]];
+  function level(p){for(var i=0;i<LEVELS.length;i++){if(p<LEVELS[i][0])return LEVELS[i][1];}return LEVELS[LEVELS.length-1][1];}
+  function levelDesc(p){for(var i=0;i<LEVELS.length;i++){if(p<LEVELS[i][0])return LEVELS[i][2];}return LEVELS[LEVELS.length-1][2];}
+  var CREATOR={
+ "key": "creator",
+ "title": "Raio-X de Crescimento",
+ "vertical": "Creator Business",
+ "intro": "Nove perguntas sobre monetização, aquisição, conversão, Lifecycle, operações e dados. Escolha a opção mais próxima da realidade de hoje, não da ideal.",
+ "dims": [
+  {
+   "name": "Monetização",
+   "opp": "Desenhar uma esteira de ofertas com entrada, continuidade e recorrência, para que a receita dependa menos de cada lançamento.",
+   "qs": [
+    [
+     "Quantas fontes de receita o negócio tem hoje?",
+     [
+      "Um produto principal",
+      "Dois ou três produtos vendidos separadamente",
+      "Uma esteira com ofertas de entrada e de continuidade",
+      "Esteira estruturada com recorrência e upsell planejados"
+     ]
+    ],
+    [
+     "Quanto da receita vem de lançamentos?",
+     [
+      "Quase toda",
+      "A maior parte",
+      "Cerca de metade",
+      "A minoria, há vendas perpétuas ou recorrentes relevantes"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Aquisição",
+   "opp": "Medir custo e retorno por canal para investir onde o cliente chega mais barato e com mais valor.",
+   "qs": [
+    [
+     "De onde vem a maior parte dos novos clientes?",
+     [
+      "Quase só da audiência orgânica do creator",
+      "Orgânico e tráfego pago, sem controle de custo por canal",
+      "Canais pagos e orgânicos com CAC acompanhado",
+      "Mix de canais com CAC e payback acompanhados por canal"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Conversão",
+   "opp": "Mapear o funil etapa por etapa e criar uma rotina de testes nas ofertas e páginas de maior volume.",
+   "qs": [
+    [
+     "Como páginas e ofertas são otimizadas?",
+     [
+      "Raramente mudam",
+      "Mudam por opinião",
+      "Com testes pontuais",
+      "Com uma rotina de experimentos, hipótese e métrica"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Customer Lifecycle",
+   "opp": "Construir jornadas de onboarding, ativação e expansão para gerar a segunda e a terceira compra da base atual.",
+   "qs": [
+    [
+     "O que acontece com o cliente depois da primeira compra?",
+     [
+      "Pouco ou nada",
+      "Comunicação geral para toda a base",
+      "Onboarding e algumas réguas",
+      "Jornadas por segmento, com ativação, retenção e expansão"
+     ]
+    ],
+    [
+     "Como a base de clientes é segmentada?",
+     [
+      "Não é segmentada",
+      "Por produto comprado",
+      "Por comportamento básico, como compra e engajamento",
+      "Por comportamento e valor, como RFM e propensão"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Operações",
+   "opp": "Integrar checkout, CRM e área de membros e documentar processos para reduzir a dependência do creator.",
+   "qs": [
+    [
+     "Como estão integradas as ferramentas de checkout, e-mail, CRM e área de membros?",
+     [
+      "Não estão",
+      "Com processos manuais ou planilhas",
+      "As integrações principais são automáticas",
+      "Tudo integrado, com dados fluindo entre as ferramentas"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Dados",
+   "opp": "Consolidar os dados em uma base única, com indicadores confiáveis para orientar as próximas decisões.",
+   "qs": [
+    [
+     "Onde ficam os dados do negócio?",
+     [
+      "Em cada ferramenta, sem consolidação",
+      "Em planilhas consolidadas à mão",
+      "Em painéis conectados às fontes principais",
+      "Em uma base central com indicadores confiáveis"
+     ]
+    ],
+    [
+     "Como as decisões de crescimento são tomadas?",
+     [
+      "Por intuição",
+      "Com números pontuais",
+      "Com indicadores acompanhados",
+      "Com indicadores, testes e modelos"
+     ]
+    ]
+   ]
+  }
+ ]
+};
+  var CORPORATE={
+ "key": "corporate",
+ "title": "Raio-X de Performance",
+ "vertical": "Corporate Growth",
+ "intro": "Dez perguntas sobre Growth, Marketing Ops, Sales Ops, CRM, Revenue Operations, dados e automação. Escolha a opção mais próxima da realidade de hoje, não da ideal.",
+ "dims": [
+  {
+   "name": "Growth",
+   "opp": "Priorizar iniciativas pelo impacto econômico estimado e acompanhar CAC, LTV e payback por segmento.",
+   "qs": [
+    [
+     "Como vocês priorizam iniciativas de crescimento?",
+     [
+      "Por urgência ou opinião",
+      "Por um planejamento anual genérico",
+      "Por metas de cada área",
+      "Por impacto econômico estimado e esforço"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Marketing Ops",
+   "opp": "Estruturar captura, pontuação e passagem de leads com origem rastreável até a receita.",
+   "qs": [
+    [
+     "Como os leads são capturados e tratados?",
+     [
+      "Sem processo definido",
+      "Formulários e envio manual",
+      "Automação de marketing básica",
+      "Automação com pontuação e regras de passagem"
+     ]
+    ],
+    [
+     "A origem de cada oportunidade é rastreável?",
+     [
+      "Não",
+      "Parcialmente",
+      "Na maioria dos casos",
+      "Sempre, do primeiro contato à receita"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Sales Ops",
+   "opp": "Padronizar o processo comercial com SLAs, cadências e priorização de oportunidades baseada em dados.",
+   "qs": [
+    [
+     "Como é o processo comercial?",
+     [
+      "Cada vendedor tem o seu",
+      "Etapas definidas, mas pouco seguidas",
+      "Processo padrão com cadências",
+      "Processo padrão, SLAs e priorização por dados"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "CRM",
+   "opp": "Transformar o CRM em fonte de verdade, com governança e integração a marketing e customer success.",
+   "qs": [
+    [
+     "Qual é o papel do CRM na operação?",
+     [
+      "Não há CRM",
+      "Usado como agenda ou registro",
+      "Usado para pipeline e relatórios",
+      "Fonte de verdade integrada a marketing e CS"
+     ]
+    ],
+    [
+     "Vocês confiam nos dados do CRM?",
+     [
+      "Não",
+      "Pouco",
+      "Na maior parte",
+      "Sim, com governança definida"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Revenue Operations",
+   "opp": "Criar um modelo de receita único, com metas compartilhadas entre as áreas e forecasting confiável.",
+   "qs": [
+    [
+     "Marketing, vendas e CS compartilham metas e indicadores?",
+     [
+      "Não",
+      "Cada área tem os seus",
+      "Alguns são compartilhados",
+      "Sim, com um modelo de receita único"
+     ]
+    ],
+    [
+     "Como é feita a previsão de receita?",
+     [
+      "Não é feita",
+      "Em planilha, no fim do período",
+      "Pelo pipeline do CRM",
+      "Por modelo com histórico e revisão contínua"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Dados",
+   "opp": "Integrar as fontes em uma base central e aplicar modelos preditivos às decisões comerciais.",
+   "qs": [
+    [
+     "Onde ficam os dados de clientes e receita?",
+     [
+      "Em cada ferramenta, sem consolidação",
+      "Em planilhas consolidadas à mão",
+      "Em painéis conectados às fontes principais",
+      "Em um data warehouse com indicadores confiáveis"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "Automação",
+   "opp": "Automatizar processos repetitivos e aplicar IA onde ela amplia a capacidade do time.",
+   "qs": [
+    [
+     "Quanto do trabalho repetitivo é automatizado?",
+     [
+      "Quase nada",
+      "Tarefas isoladas",
+      "Os processos principais",
+      "Processos e integrações com monitoramento"
+     ]
+    ]
+   ]
+  }
+ ]
+};
+  var STAGES=["Validando o produto","Crescendo com operação pouco estruturada","Operação estruturada buscando escala","Operação madura buscando novas alavancas"];
+  var TIMING=["Nos próximos 30 dias","Em 1 a 3 meses","Em 3 a 6 meses","Ainda estou avaliando"];
+
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+
+  function qualFields(prefix){
+    return ''+
+    '<div class="field"><label for="'+prefix+'-desafio">Qual é o principal desafio do negócio hoje?</label><textarea id="'+prefix+'-desafio" name="desafio" required></textarea></div>'+
+    '<div class="two">'+
+      '<div class="field"><label for="'+prefix+'-estagio">Estágio atual da empresa e da operação</label><select id="'+prefix+'-estagio" name="estagio" required><option value="">Selecione</option>'+STAGES.map(function(s){return '<option>'+esc(s)+'</option>';}).join("")+'</select></div>'+
+      '<div class="field"><label for="'+prefix+'-prazo">Quando pretende iniciar um projeto?</label><select id="'+prefix+'-prazo" name="prazo" required><option value="">Selecione</option>'+TIMING.map(function(s){return '<option>'+esc(s)+'</option>';}).join("")+'</select></div>'+
+    '</div>'+
+    '<div class="panel" style="gap:14px"><span class="eyebrow">Seus dados de contato</span>'+
+      '<div class="two">'+
+        '<div class="field"><label for="'+prefix+'-nome">Nome</label><input type="text" id="'+prefix+'-nome" name="nome" autocomplete="name" required></div>'+
+        '<div class="field"><label for="'+prefix+'-empresa">Empresa</label><input type="text" id="'+prefix+'-empresa" name="empresa" autocomplete="organization" required></div>'+
+      '</div>'+
+      '<div class="field"><label for="'+prefix+'-email">E-mail</label><input type="email" id="'+prefix+'-email" name="email" autocomplete="email" required></div>'+
+    '</div>'+
+    '<p class="err" id="'+prefix+'-err" role="alert" hidden></p>';
+  }
+
+  function readForm(form){var d={};new FormData(form).forEach(function(v,k){d[k]=String(v).trim();});return d;}
+  function validate(d){
+    if(!d.desafio||!d.estagio||!d.prazo||!d.nome||!d.empresa||!d.email) return "Preencha todos os campos para continuar.";
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return "Confira o e-mail. Ele precisa ter o formato nome@empresa.com.";
+    return "";
+  }
+  function qualified(d){return d.prazo===TIMING[0]||d.prazo===TIMING[1];}
+
+  function doneHTML(d, summary, pfx){
+    var q=qualified(d);
+    return '<div class="panel warn">'+
+      '<span class="eyebrow">Não foi possível enviar</span>'+
+      '<span class="h3">Obrigado, '+esc(d.nome.split(" ")[0])+'. Algo falhou no envio, mas suas respostas continuam aqui.</span>'+
+      '<p class="muted">Copie o resumo abaixo e envie para davi@fulcrogroup.com.br. Respondemos do mesmo jeito.</p>'+
+      '<textarea id="'+pfx+'-summary" readonly style="min-height:160px;font-family:var(--mono);font-size:12px">'+esc(summary)+'</textarea>'+
+      '<div class="actions"><button type="button" class="btn" id="'+pfx+'-copy">Copiar resumo</button><span class="muted" id="'+pfx+'-copymsg" role="status"></span></div>'+
+    '</div>'+
+    (q?
+      '<div class="panel"><span class="eyebrow">Próximo passo</span><span class="h3">Pelo prazo que você indicou, o melhor caminho é uma conversa estratégica de 30 minutos.</span><p class="muted">Vamos revisar o desafio, o contexto e o escopo possível de um primeiro projeto.</p><span class="muted">Vamos falar com você em até 1 dia útil.</span></div>'
+      :
+      '<div class="panel"><span class="eyebrow">Próximo passo</span><span class="h3">Sem pressa. Quando fizer sentido, a conversa continua de onde parou.</span><p class="muted">Enquanto isso, veja como funciona o método e quais entregas podemos construir.</p><div class="actions"><a class="btn ghost" href="#metodo">Conhecer o método</a></div></div>');
+  }
+  function wireCopy(pfx){
+    var b=document.getElementById(pfx+"-copy"), box=document.getElementById(pfx+"-summary"), m=document.getElementById(pfx+"-copymsg");
+    if(!b) return;
+    b.addEventListener("click",function(){
+      var t=box.value;
+      try{
+        navigator.clipboard.writeText(t).then(function(){m.textContent="Resumo copiado.";},function(){box.focus();box.select();m.textContent="Selecionamos o texto. Use Ctrl+C ou Cmd+C.";});
+      }catch(e){box.focus();box.select();m.textContent="Selecionamos o texto. Use Ctrl+C ou Cmd+C.";}
+    });
+  }
+
+  /* ---------- quiz ---------- */
+  function buildQuiz(cfg, rootId){
+    var root=document.getElementById(rootId);
+    var items=[];
+    cfg.dims.forEach(function(d,di){d.qs.forEach(function(q,qi){items.push({di:di,qi:qi,dim:d.name,q:q});});});
+    var total=items.length;
+    var html='<div class="head"><span class="eyebrow">'+esc(cfg.vertical)+' · gratuito · cerca de 5 minutos</span><h1 class="h2">'+esc(cfg.title)+'</h1><p class="lead">'+esc(cfg.intro)+'</p></div>'+
+      '<div class="progress"><span class="mono" id="'+cfg.key+'-count">1 de '+total+'</span><div class="bar"><i id="'+cfg.key+'-bar"></i></div></div>'+
+      '<form class="quiz" id="'+cfg.key+'-quiz" novalidate>';
+    items.forEach(function(it,n){
+      var name=cfg.key+'-q'+it.di+'-'+it.qi;
+      html+='<div class="qstep" data-step="'+n+'"'+(n?' hidden':'')+'><span class="qdim">'+esc(it.dim)+'</span><fieldset class="q"><legend>'+esc(it.q[0])+'</legend><div class="opts">';
+      it.q[1].forEach(function(o,oi){
+        html+='<label class="opt" for="'+name+'-'+oi+'"><input type="radio" id="'+name+'-'+oi+'" name="'+name+'" value="'+oi+'"><span>'+esc(o)+'</span></label>';
+      });
+      html+='</div></fieldset></div>';
+    });
+    html+='<p class="err" id="'+cfg.key+'-qerr" role="alert" hidden></p>'+
+      '<div class="qnav"><button class="btn ghost" type="button" id="'+cfg.key+'-back">Voltar</button><button class="btn" type="button" id="'+cfg.key+'-next">Próxima</button><button class="btn accent" type="submit" id="'+cfg.key+'-submit" hidden>Ver meu resultado</button></div></form>'+
+      '<div id="'+cfg.key+'-result" hidden></div>';
+    root.innerHTML=html;
+
+    var form=document.getElementById(cfg.key+'-quiz');
+    var steps=form.querySelectorAll('.qstep');
+    var back=document.getElementById(cfg.key+'-back'), next=document.getElementById(cfg.key+'-next'), sub=document.getElementById(cfg.key+'-submit');
+    var err=document.getElementById(cfg.key+'-qerr');
+    var idx=0;
+    function answered(i){return !!steps[i].querySelector('input:checked');}
+    function go(i){
+      idx=Math.max(0,Math.min(total-1,i));
+      steps.forEach(function(st,k){st.hidden=k!==idx;});
+      document.getElementById(cfg.key+'-count').textContent=(idx+1)+" de "+total;
+      var done=form.querySelectorAll('input[type=radio]:checked').length;
+      document.getElementById(cfg.key+'-bar').style.width=(done/total*100)+"%";
+      back.disabled=idx===0; back.style.visibility=idx===0?"hidden":"visible";
+      var last=idx===total-1;
+      next.hidden=last; sub.hidden=!last;
+      next.disabled=!answered(idx);
+      err.hidden=true;
+    }
+    form.addEventListener("change",function(e){
+      go(idx);
+      if(e.target.type==="radio" && idx<total-1){setTimeout(function(){if(answered(idx)) go(idx+1);},280);}
+    });
+    back.addEventListener("click",function(){go(idx-1);});
+    next.addEventListener("click",function(){if(answered(idx)) go(idx+1);});
+    form.addEventListener("submit",function(e){
+      e.preventDefault();
+      var scores=[], missing=-1;
+      cfg.dims.forEach(function(d,di){
+        var s=0;
+        d.qs.forEach(function(q,qi){
+          var c=form.querySelector('input[name="'+cfg.key+'-q'+di+'-'+qi+'"]:checked');
+          if(!c){ if(missing<0){ items.forEach(function(it,n){ if(missing<0&&it.di===di&&it.qi===qi) missing=n; }); } }
+          else s+=Number(c.value);
+        });
+        scores.push(Math.round(s/(d.qs.length*3)*100));
+      });
+      if(missing>=0){go(missing);err.textContent="Responda esta pergunta para ver o resultado.";err.hidden=false;return;}
+      form.hidden=true;
+      document.querySelector('#'+rootId+' .progress').hidden=true;
+      renderResult(cfg, scores);
+    });
+    go(0);
+  }
+
+  function renderResult(cfg, scores){
+    var box=document.getElementById(cfg.key+'-result');
+    var avg=Math.round(scores.reduce(function(a,b){return a+b;},0)/scores.length);
+    var order=scores.map(function(s,i){return [s,i];}).sort(function(a,b){return a[0]-b[0];});
+    var low=order.slice(0,3).map(function(x){return x[1];});
+    var rows=cfg.dims.map(function(d,i){
+      var isLow=low.indexOf(i)>=0;
+      return '<div class="rr'+(isLow?' low':'')+'"><span>'+esc(d.name)+'</span><div class="track" role="img" aria-label="'+esc(d.name)+': '+scores[i]+' de 100"><i style="width:'+Math.max(scores[i],3)+'%"></i></div><span class="lvl">'+level(scores[i])+' · '+scores[i]+'</span></div>';
+    }).join("");
+    var opps=low.map(function(i){return '<li><strong style="font-weight:600">'+esc(cfg.dims[i].name)+'.</strong> '+esc(cfg.dims[i].opp)+'</li>';}).join("");
+    var prefix=cfg.key+'-lead';
+    box.innerHTML=
+      '<div class="panel" style="gap:22px">'+
+        '<div class="head"><span class="eyebrow">Seu resultado preliminar</span><span class="h2">Maturidade geral: '+level(avg)+' ('+avg+' de 100)</span><p class="muted">Leitura orientativa, baseada só nas suas respostas. Não estima receita nem retorno. As áreas em destaque são onde há mais espaço para construir alavancas.</p></div>'+
+        '<div class="result-rows">'+rows+'</div>'+
+        '<div style="display:flex;flex-direction:column;gap:12px"><span class="h3">Oportunidades mais prováveis</span><ul class="opps">'+opps+'</ul></div>'+
+      '</div>'+
+      '<div class="panel" style="gap:20px"><div class="head"><span class="eyebrow">Receber a análise completa</span><span class="h3">Quer transformar este resultado em um plano?</span><p class="muted">Responda três perguntas rápidas. Com elas, a conversa estratégica começa pelo que importa para o seu negócio.</p></div>'+
+        '<form class="form" id="'+prefix+'-form" novalidate style="max-width:none">'+qualFields(prefix)+'<div class="actions"><button class="btn accent" type="submit">Enviar e agendar conversa</button><a class="btn ghost" href="#contato">Prefiro só falar com vocês</a></div></form>'+
+        '<div id="'+prefix+'-done" hidden></div>'+
+      '</div>';
+    box.hidden=false;
+    box.scrollIntoView({behavior:"smooth",block:"start"});
+    var f=document.getElementById(prefix+'-form');
+    f.addEventListener("submit",function(e){
+      e.preventDefault();
+      var d=readForm(f), msg=validate(d), err=document.getElementById(prefix+'-err');
+      if(msg){err.textContent=msg;err.hidden=false;return;}
+      err.hidden=true;
+      var summary=cfg.title+" ("+cfg.vertical+")\n"+
+        "Maturidade geral: "+level(avg)+" ("+avg+"/100)\n"+
+        cfg.dims.map(function(dm,i){return "- "+dm.name+": "+scores[i]+"/100 ("+level(scores[i])+")";}).join("\n")+"\n\n"+
+        "Desafio: "+d.desafio+"\nEstágio: "+d.estagio+"\nInício previsto: "+d.prazo+"\n\n"+
+        "Nome: "+d.nome+"\nEmpresa: "+d.empresa+"\nE-mail: "+d.email;
+      var done=document.getElementById(prefix+'-done');
+      done.innerHTML=doneHTML(d,summary,prefix); done.hidden=false; f.hidden=true; wireCopy(prefix);
+    });
+  }
+
+  /* ---------- contato ---------- */
+  var cf=document.getElementById("contactForm");
+  cf.innerHTML=qualFields("contato")+'<label class="consent"><input type="checkbox" name="consent" value="sim" required><span>Li e concordo com a <a href="#privacidade">política de privacidade</a>. Usamos seus dados só para responder ao seu contato.</span></label><div class="actions"><button class="btn accent" type="submit">Enviar mensagem</button></div>';
+  cf.addEventListener("submit",function(e){
+    e.preventDefault();
+    var d=readForm(cf), msg=validate(d)||(d.consent?"":"Marque a caixa de consentimento para enviar."), err=document.getElementById("contato-err");
+    if(msg){err.textContent=msg;err.hidden=false;return;}
+    err.hidden=true;
+    var summary="Contato pelo site\n\nDesafio: "+d.desafio+"\nEstágio: "+d.estagio+"\nInício previsto: "+d.prazo+"\n\nNome: "+d.nome+"\nEmpresa: "+d.empresa+"\nE-mail: "+d.email;
+    var done=document.getElementById("contactDone");
+    var SEND=/(^|\.)fulcrogroup\.com\.br$|\.netlify\.app$/.test(location.hostname);
+    if(SEND){
+      var btn=cf.querySelector("button[type=submit]"); btn.disabled=true; btn.textContent="Enviando...";
+      var body=new URLSearchParams({"form-name":"contato","bot-field":"",nome:d.nome,empresa:d.empresa,email:d.email,desafio:d.desafio,estagio:d.estagio,prazo:d.prazo,consent:"sim",resumo:summary});
+      fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body.toString()}).then(function(r){if(!r.ok)throw new Error(r.status);
+        done.innerHTML='<div class="panel"><span class="eyebrow">Recebido</span><span class="h3">Obrigado, '+esc(d.nome.split(" ")[0])+'. Recebemos sua mensagem.</span><p class="muted">Respondemos em até 1 dia útil pelo e-mail que você informou.</p></div>';
+        done.hidden=false; cf.hidden=true;
+      }).catch(function(){
+        done.innerHTML=doneHTML(d,summary,"contato"); done.hidden=false; cf.hidden=true; wireCopy("contato");
+      });
+      return;
+    }
+    done.innerHTML=doneHTML(d,summary,"contato"); done.hidden=false; cf.hidden=true; wireCopy("contato");
+  });
+
+
+  /* ---------- mecanismo interativo ---------- */
+  var MECH={
+    growth:{t:"Growth & Revenue Strategy",b:"Mais receita das oportunidades certas, escolhidas pelo valor econômico de cada uma.",d:"Esteira de ofertas e monetização · Funis e testes de conversão · CAC, LTV e unit economics"},
+    crm:{t:"CRM & Revenue Operations",b:"Marketing, vendas e customer success vendendo mais juntos, com um processo e uma meta.",d:"Customer Lifecycle e réguas · Pipeline, SLAs e lead scoring · Forecasting e metas compartilhadas"},
+    data:{t:"Data & Intelligence",b:"Números em que a diretoria confia e modelos que mostram onde agir primeiro.",d:"Data warehouse e painéis executivos · Modelos de churn e propensão · Experimentos e inferência causal"},
+    ai:{t:"AI & Automation",b:"Mais capacidade de execução sem aumentar a equipe na mesma proporção.",d:"Automação de processos · Integrações entre sistemas · Agentes de IA em vendas e operação"}
+  };
+  var mech=document.getElementById("mech");
+  function setMech(k){
+    mech.querySelectorAll(".mech-tabs button").forEach(function(b){b.setAttribute("aria-selected",b.getAttribute("data-k")===k?"true":"false");});
+    mech.querySelectorAll("#stack g[data-k]").forEach(function(g){g.classList.toggle("lit",g.getAttribute("data-k")===k);});
+    var c=MECH[k];
+    document.getElementById("mechText").innerHTML='<span class="h3">'+esc(c.t)+'</span><p class="lead">'+esc(c.b)+'</p><span class="d">'+esc(c.d)+'</span>';
+  }
+  mech.querySelectorAll(".mech-tabs button").forEach(function(b){b.addEventListener("click",function(){setMech(b.getAttribute("data-k"));});});
+  setMech("crm");
+  (function(){
+    var st=document.getElementById("stack"); if(!st) return;
+    var narrow=window.matchMedia("(max-width:700px)");
+    function fitBox(){st.setAttribute("viewBox",narrow.matches?"110 20 380 530":"0 0 700 560");}
+    fitBox(); if(narrow.addEventListener) narrow.addEventListener("change",fitBox);
+    var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    st.querySelectorAll("g[data-k]").forEach(function(g){
+      var k=g.getAttribute("data-k");
+      g.addEventListener("click",function(){st.classList.add("open","lit-on");setMech(k);});
+      g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();st.classList.add("open","lit-on");setMech(k);}});
+    });
+    var timers=[];
+    function play(){
+      timers.forEach(clearTimeout); timers=[];
+      if(reduce){st.classList.add("open","lit-on");return;}
+      st.classList.remove("open","lit-on");
+      timers.push(setTimeout(function(){st.classList.add("open");},150));
+      timers.push(setTimeout(function(){st.classList.add("lit-on");},1400));
+    }
+    if(reduce||!("IntersectionObserver" in window)){st.classList.add("open","lit-on");return;}
+    var seen=false;
+    new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&!seen){seen=true;play();}});},{threshold:.4}).observe(st);
+    window.addEventListener("hashchange",function(){seen=false;st.classList.remove("open","lit-on");});
+  })();
+
+  /* ---------- showroom: entregável de exemplo ---------- */
+  var EX={
+    creator:{co:"Escola Exemplo de Finanças Pessoais",items:[
+      ["A","Jornada de segunda compra para alunos",5,2],["B","Assinatura com onboarding e reativação",4,3],["C","Integração entre checkout e CRM",3,2],
+      ["D","Novo funil perpétuo de entrada",4,4],["E","Modelo de propensão de compra",3,4],["F","Redesenho completo do site de vendas",2,4]]},
+    corporate:{co:"Empresa Exemplo de Software B2B",items:[
+      ["A","Lead scoring e roteamento automático",5,2],["B","Pipeline padrão com SLAs",4,2],["C","Forecasting pelo CRM",4,3],
+      ["D","Data warehouse de receita",4,4],["E","Agente de IA para enriquecer leads",3,3],["F","Troca completa da ferramenta de CRM",2,5]]}
+  };
+  function verdict(i,e){ if(i>=4&&e<=3) return "Fazer primeiro"; if(i>=4) return "Planejar"; if(e<=3) return "Ganho rápido"; return "Evitar por ora"; }
+  function showroom(el){
+    var ex=EX[el.getAttribute("data-ex")]; if(!ex) return;
+    function X(e){return 40+(e-0.5)*50;} function Y(i){return 200-(i-0.5)*38;}
+    var svg='<svg viewBox="0 0 300 236" role="img" aria-label="Matriz de priorização de exemplo: impacto no eixo vertical e esforço no horizontal">'+
+      '<rect x="40" y="10" width="250" height="190" fill="none" stroke="var(--line)"/>'+
+      '<line x1="190" y1="10" x2="190" y2="200" stroke="var(--line)" stroke-dasharray="3 3"/><line x1="40" y1="67" x2="290" y2="67" stroke="var(--line)" stroke-dasharray="3 3"/>'+
+      '<g font-family="Geist Mono, monospace" font-size="9" fill="var(--muted)">'+
+      '<text x="46" y="22">FAZER PRIMEIRO</text><text x="196" y="22">PLANEJAR</text><text x="46" y="194">GANHO RÁPIDO</text><text x="196" y="194">EVITAR POR ORA</text>'+
+      '<text x="165" y="226" text-anchor="middle">esforço →</text><text x="14" y="105" text-anchor="middle" transform="rotate(-90 14 105)">impacto →</text></g>';
+    var rows="";
+    ex.items.forEach(function(it){
+      var v=verdict(it[2],it[3]), first=v==="Fazer primeiro";
+      svg+='<circle cx="'+X(it[3])+'" cy="'+Y(it[2])+'" r="11" fill="'+(first?'var(--accent)':'var(--surface)')+'" stroke="var(--ink)" stroke-width="1"/>'+
+        '<text x="'+X(it[3])+'" y="'+(Y(it[2])+4)+'" text-anchor="middle" font-family="Geist, sans-serif" font-size="11" font-weight="600" fill="var(--ink)">'+it[0]+'</text>';
+      rows+='<tr><td class="num">'+it[0]+'</td><td>'+esc(it[1])+'</td><td class="num">'+it[2]+'</td><td class="num">'+it[3]+'</td><td><span class="tag'+(first?' first':'')+'">'+v+'</span></td></tr>';
+    });
+    svg+='</svg>';
+    el.innerHTML='<div class="head" style="gap:8px"><span class="eyebrow">Exemplo de entregável · matriz de priorização</span><span class="h3">'+esc(ex.co)+'</span><p class="muted">Assim termina a etapa de priorização: cada alavanca recebe uma nota de impacto e de esforço, e o projeto começa pelas que rendem mais com menos.</p></div>'+
+      '<div class="sr-grid">'+svg+'<div class="sr-table"><table><thead><tr><th></th><th>Alavanca</th><th>Impacto</th><th>Esforço</th><th>Decisão</th></tr></thead><tbody>'+rows+'</tbody></table></div></div>'+
+      '<span class="note">Exemplo ilustrativo com empresa fictícia. Notas de 1 a 5, sem valores financeiros.</span>';
+  }
+  document.querySelectorAll(".showroom").forEach(showroom);
+
+
+  /* ---------- motion CAD da alavanca (todas as instâncias) ---------- */
+  (function(){
+    var caps=["","01 · GRADE","02 · CONSTRUÇÃO","03 · COTAS","04 · ALAVANCA","05 · APOIO","06 · PONTO DE APOIO","FULCRO · O PONTO DE APOIO"];
+    var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.querySelectorAll("[data-cad]").forEach(function(box){
+      var svg=box.querySelector("svg"), cap=box.querySelector(".cad-cap"), btn=box.querySelector("[data-replay]"), view=box.getAttribute("data-replay-on"), timers=[];
+      function set(n){var c=["cad-svg"];for(var i=1;i<=n;i++)c.push("s"+i);svg.setAttribute("class",c.join(" "));if(cap)cap.textContent=caps[n];}
+      function play(){
+        timers.forEach(clearTimeout); timers=[];
+        if(reduce){set(7);return;}
+        set(0);
+        [250,850,1450,2150,3000,3700,4600].forEach(function(ms,i){timers.push(setTimeout(function(){set(i+1);},ms));});
+      }
+      if(btn) btn.addEventListener("click",play);
+      window.addEventListener("hashchange",function(){var h=(location.hash||"").replace("#","")||"home";if(h===view)play();});
+      var h0=(location.hash||"").replace("#","")||"home";
+      if(h0===view||(view==="home"&&["raio-x","expertise","metodo","experiencia","contato","privacidade"].indexOf(h0)<0)) play(); else set(7);
+    });
+  })();
+
+
+  /* ---------- FAQ ---------- */
+  var FAQ=[
+    ["Quanto custa?","Cada projeto recebe uma proposta depois do diagnóstico, com escopo, entregáveis, prazo e investimento fechados. Os primeiros projetos costumam ser sprints de 45 a 60 dias. Não há mensalidade obrigatória."],
+    ["Em quanto tempo aparece algum resultado?","Quando o escopo e as dependências permitem, a primeira melhoria fica implementada em 45 a 60 dias. Os indicadores são definidos no início para medir o efeito. Não prometemos números financeiros antes de conhecer o negócio."],
+    ["Já tenho agência de marketing. Vocês substituem?","Não. Agências cuidam de mídia e conteúdo. Nós trabalhamos na operação de receita: CRM, Lifecycle, processo comercial, dados e automação. Os dois trabalhos se complementam."],
+    ["Preciso trocar as ferramentas que uso?","Não necessariamente. Começamos pelo que já existe e só recomendamos trocar uma ferramenta quando a análise mostra um ganho claro."],
+    ["Minha empresa é pequena. Faz sentido?","Se já existem clientes, receita e disposição para implementar, sim. O escopo do projeto é ajustado ao tamanho e ao momento do negócio."],
+    ["Vocês executam ou só recomendam?","Executamos. A implementação faz parte da entrega: jornadas, integrações, modelos e automações ficam funcionando na sua operação."],
+    ["Como os dados da minha empresa são tratados?","Usamos o acesso mínimo necessário para o projeto, seguimos a LGPD e formalizamos a confidencialidade em contrato."]
+  ];
+  document.querySelectorAll("[data-faq]").forEach(function(el){
+    el.innerHTML=FAQ.map(function(f){return '<details><summary>'+esc(f[0])+'</summary><p>'+esc(f[1])+'</p></details>';}).join("");
+  });
+
+  show();
+})();
+</script>
+
+</body>
+</html>
